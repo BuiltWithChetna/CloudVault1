@@ -1,36 +1,37 @@
-☁️ CloudVault — Secure Cloud File Storage System
+# ☁️ CloudVault — Secure Cloud File Storage System
 
 CloudVault is a full-stack cloud computing application designed for secure file storage, management and sharing. It integrates Python Flask, SQLite and S3-compatible object storage to demonstrate practical cloud computing concepts through a secure and modular web application.
 
 The application supports both local filesystem storage and AWS S3 emulation using LocalStack, without requiring a paid AWS account.
 
-🛑 Problem Statement
+---
+
+## 🛑 Problem Statement
 
 Traditional file storage systems face several challenges:
 
-Unauthorized access to private files.
+- Unauthorized access to private files.
+- Difficulty in organizing and managing digital files.
+- Lack of controlled and secure file-sharing mechanisms.
+- Inefficient storage resource management.
+- Cloud infrastructure costs during development and testing.
 
-Difficulty in organizing and managing digital files.
+---
 
-Lack of controlled and secure file-sharing mechanisms.
-
-Inefficient storage resource management.
-
-Cloud infrastructure costs during development and testing.
-
-💡 The Solution
+## 💡 The Solution
 
 CloudVault provides a centralized file management platform that combines secure authentication, flexible storage management and cloud service integration.
 
 The application supports two interchangeable storage modes:
 
-Local Filesystem Storage: Stores files directly on the local machine.
-
-S3-Compatible Object Storage: Uses LocalStack and Boto3 to simulate Amazon S3 operations.
+- **Local Filesystem Storage:** Stores files directly on the local machine.
+- **S3-Compatible Object Storage:** Uses LocalStack and Boto3 to simulate Amazon S3 operations.
 
 Both storage modes share a common metadata database and application-level security mechanisms.
 
-🚀 Core Features
+---
+
+## 🚀 Core Features
 
 - Secure user registration and authentication.
 - Personalized file management dashboard.
@@ -43,58 +44,48 @@ Both storage modes share a common metadata database and application-level securi
 - Pre-signed URLs for temporary object access.
 - Responsive and user-friendly interface.
 
+---
 
-🛠️ Tech Stack
+## 🛠️ Tech Stack
 
-💻 Frontend
+### 💻 Frontend
 
-HTML5
+- HTML5
+- CSS3
+- JavaScript
+- Responsive SaaS dashboard
 
-CSS3
+### ⚙️ Backend
 
-JavaScript
+- Python
+- Flask
+- Werkzeug
+- Flask Sessions
 
-Responsive SaaS dashboard
+### 🗄️ Database
 
-⚙️ Backend
+- SQLite
+- SQL queries for metadata management
+- User, file, folder and sharing records
 
-Python
+### ☁️ Cloud & Storage
 
-Flask
+- Amazon S3-compatible APIs
+- LocalStack
+- Boto3
+- Local Filesystem Storage
 
-Werkzeug
+### 🐳 Development & Testing
 
-Flask Sessions
+- Docker
+- Docker Compose
+- Pytest
+- Git and GitHub
 
-🗄️ Database
+---
 
-SQLite
+## 🏗️ System Architecture
 
-SQL queries for metadata management
-
-User, file, folder and sharing records
-
-☁️ Cloud & Storage
-
-Amazon S3-compatible APIs
-
-LocalStack
-
-Boto3
-
-Local Filesystem Storage
-
-🐳 Development & Testing
-
-Docker
-
-Docker Compose
-
-Pytest
-
-Git and GitHub
-
-🏗️ System Architecture
 ```text
                     Client Browser
                           |
@@ -119,9 +110,11 @@ The application follows a modular architecture that separates the frontend, busi
 
 This separation allows the storage backend to be changed without significantly modifying the core application.
 
-⚙️ How It Works
+---
 
-File Upload
+## ⚙️ How It Works
+
+### File Upload
 
 1. The user authenticates and selects a file.
 2. The application validates the file type, size and available storage quota.
@@ -129,21 +122,23 @@ File Upload
 4. The file is uploaded to the configured storage backend.
 5. File metadata is recorded in the SQLite database.
 
-File Download
+### File Download
 
 1. The user requests a stored file.
 2. The application verifies authentication and file ownership.
 3. The corresponding storage backend is identified.
 4. The file is retrieved directly or accessed through a temporary pre-signed URL.
 
-File Sharing
+### File Sharing
 
 1. The file owner generates a sharing link.
 2. A unique token and expiration timestamp are created.
 3. The recipient accesses the file through the generated link.
 4. The application validates the token before granting access.
 
-Database Design
+---
+
+## 🗄️ Database Design
 
 SQLite is used to maintain application metadata independently of physical file storage.
 
@@ -156,30 +151,26 @@ SQLite is used to maintain application metadata independently of physical file s
 
 The actual file contents are stored in the configured storage backend rather than directly in the database.
 
-🔐 Security Implementation
+---
 
-Password hashing using Werkzeug.
+## 🔐 Security Implementation
 
-Session-based user authentication.
+- Password hashing using Werkzeug.
+- Session-based user authentication.
+- User-specific file ownership verification.
+- Cross-Site Request Forgery (CSRF) protection.
+- File extension and upload size validation.
+- Unique storage keys to prevent filename collisions.
+- Parameterized SQL queries.
+- Storage quota enforcement.
+- Expiring file-sharing tokens.
+- Temporary pre-signed download URLs.
 
-User-specific file ownership verification.
+---
 
-Cross-Site Request Forgery (CSRF) protection.
+## 📂 Project Structure
 
-File extension and upload size validation.
-
-Unique storage keys to prevent filename collisions.
-
-Parameterized SQL queries.
-
-Storage quota enforcement.
-
-Expiring file-sharing tokens.
-
-Temporary pre-signed download URLs.
-
-📂 Project Structure
-
+```text
 CloudVault1/
 │
 ├── app.py
@@ -199,118 +190,110 @@ CloudVault1/
 ├── .env.example
 ├── .gitignore
 └── README.md
+```
 
-app.py → Main Flask application and request handling.
+- `app.py` → Main Flask application and request handling.
+- `config.py` → Application and storage configuration.
+- `db.py` → Database initialization and operations.
+- `security.py` → Authentication and security utilities.
+- `storage.py` → Local and S3-compatible storage implementations.
+- `templates/` → HTML templates.
+- `static/` → CSS, JavaScript and frontend assets.
+- `tests/` → Automated application tests.
+- `docs/` → Project documentation.
+- `docker-compose.yml` → LocalStack container configuration.
 
-config.py → Application and storage configuration.
+---
 
-db.py → Database initialization and operations.
+## 🛠️ Installation & Local Deployment
 
-security.py → Authentication and security utilities.
+### Prerequisites
 
-storage.py → Local and S3-compatible storage implementations.
+- Python 3
+- pip
+- Git
+- Docker Desktop (for S3-compatible storage)
 
-templates/ → HTML templates.
+### 1. Clone the Repository
 
-static/ → CSS, JavaScript and frontend assets.
-
-tests/ → Automated application tests.
-
-docs/ → Project documentation.
-
-docker-compose.yml → LocalStack container configuration.
-
-🛠️ Installation & Local Deployment
-
-Prerequisites
-
-Python 3
-
-pip
-
-Git
-
-Docker Desktop (for S3-compatible storage)
-
-1. Clone the Repository
-
+```bash
 git clone https://github.com/BuiltWithChetna/CloudVault1.git
 cd CloudVault1
+```
 
-2. Set Up the Environment
+### 2. Set Up the Environment
 
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+```
 
-3. Run with Local Storage
+### 3. Run with Local Storage
 
+```bash
 export CLOUDVAULT_STORAGE_BACKEND=local
 python3 app.py
+```
 
-4. Run with S3-Compatible Storage
+### 4. Run with S3-Compatible Storage
 
 Start Docker Desktop and execute:
 
+```bash
 docker compose up -d
 export CLOUDVAULT_STORAGE_BACKEND=s3
 python3 app.py
+```
 
-LocalStack Endpoint: http://127.0.0.1:4566
+**LocalStack Endpoint:** `http://127.0.0.1:4566`
 
-5. Access the Application
+### 5. Access the Application
 
 Open your browser and navigate to:
 
-http://127.0.0.1:5050
+[http://127.0.0.1:5050](http://127.0.0.1:5050)
 
-6. Run Automated Tests
+### 6. Run Automated Tests
 
+```bash
 python -m pytest -v
+```
 
-Setup instructions describe the local prototype. Source files are being reviewed and published incrementally.
+*Setup instructions describe the local prototype. Source files are being reviewed and published incrementally.*
 
-🌐 Future Improvements
+---
 
-☁️ Production deployment using Amazon EC2.
+## 🌐 Future Improvements
 
-🗄️ Integration with Amazon RDS and Amazon S3.
+- ☁️ Production deployment using Amazon EC2.
+- 🗄️ Integration with Amazon RDS and Amazon S3.
+- 🔑 AWS IAM-based access management.
+- 🔐 Multi-factor authentication and file encryption.
+- 📂 File versioning and recovery.
+- 📊 Advanced storage analytics.
+- 🔄 Automated backup and disaster recovery.
+- 🚀 CI/CD pipeline integration.
 
-🔑 AWS IAM-based access management.
+---
 
-🔐 Multi-factor authentication and file encryption.
-
-📂 File versioning and recovery.
-
-📊 Advanced storage analytics.
-
-🔄 Automated backup and disaster recovery.
-
-🚀 CI/CD pipeline integration.
-
-📌 Why This Project?
+## 📌 Why This Project?
 
 CloudVault was developed to explore practical software engineering and cloud computing concepts, including:
 
-Backend application development.
-
-Database design and integration.
-
-Secure authentication and authorization.
-
-Object storage and cloud architecture.
-
-AWS SDK integration.
-
-Docker-based service deployment.
-
-Modular and maintainable software design.
+- Backend application development.
+- Database design and integration.
+- Secure authentication and authorization.
+- Object storage and cloud architecture.
+- AWS SDK integration.
+- Docker-based service deployment.
+- Modular and maintainable software design.
 
 The project is undergoing hands-on development, testing and technical review based on an initial AI-assisted prototype.
+
+---
+
 ## 👩‍💻 Authors
 
-* [Chetana Phalke](https://github.com/BuiltWithChetna)
-* [Gauri Mundada](https://github.com/gourimundada3-stack)
-
-
-GitHub: [BuiltWithChetna](https://github.com/BuiltWithChetna)
+- [Chetana Phalke](https://github.com/BuiltWithChetna)
+- [Gauri Mundada](https://github.com/gourimundada3-stack)
