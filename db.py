@@ -1,7 +1,6 @@
-"""SQLite database initialization, schema migration, and connection management."""
-
 import sqlite3
 from pathlib import Path
+
 from flask import current_app, g
 
 
@@ -62,7 +61,6 @@ CREATE INDEX IF NOT EXISTS idx_share_links_file_id ON share_links (file_id);
 
 
 def get_connection(db_path: Path) -> sqlite3.Connection:
-    """Open a SQLite connection with foreign keys enabled and Row factory."""
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
@@ -70,14 +68,16 @@ def get_connection(db_path: Path) -> sqlite3.Connection:
 
 
 def _migrate_files_table(conn: sqlite3.Connection) -> None:
-    """Add storage tracking columns to existing databases without losing data."""
+    # Add missing storage columns to existing databases.
     columns = {
         row["name"] for row in conn.execute("PRAGMA table_info(files)").fetchall()
     }
+
     if "storage_backend" not in columns:
         conn.execute(
             "ALTER TABLE files ADD COLUMN storage_backend TEXT NOT NULL DEFAULT 'local'"
         )
+
     if "storage_bucket" not in columns:
         conn.execute(
             "ALTER TABLE files ADD COLUMN storage_bucket TEXT NOT NULL DEFAULT ''"
@@ -85,9 +85,9 @@ def _migrate_files_table(conn: sqlite3.Connection) -> None:
 
 
 def init_db(db_path: Path) -> None:
-    """Ensure database directory exists and create/migrate tables safely."""
     db_path.parent.mkdir(parents=True, exist_ok=True)
     conn = get_connection(db_path)
+
     try:
         conn.executescript(SCHEMA_SQL)
         _migrate_files_table(conn)
@@ -97,15 +97,16 @@ def init_db(db_path: Path) -> None:
 
 
 def get_db() -> sqlite3.Connection:
-    """Get a request-scoped SQLite connection stored on Flask's `g`."""
+    # Reuse the connection within the current request.
     if "db" not in g:
         db_path = Path(current_app.config["DATABASE_PATH"])
         g.db = get_connection(db_path)
+
     return g.db
 
 
 def close_db(_exception=None) -> None:
-    """Close the request-scoped SQLite connection at teardown."""
     db = g.pop("db", None)
+
     if db is not None:
         db.close()
